@@ -1,0 +1,60 @@
+GROK INSTALL PROMPT — JARVIS 10.0
+User: Suresh
+Follow this exactly.
+
+DO NOT
+- Do not download, restore, or allow JARVIS_10_FOR_GROK.zip.
+- Do not turn off Windows Defender.
+- Do not add a Defender exclusion.
+- Do not copy files out of a quarantined zip.
+- Do not enable live trading.
+- Do not delete C:\Users\sures\JARVIS_10 until the new install has started successfully. The installer backs that folder up first.
+
+TASK
+Install the merged JARVIS laptop system from the GitHub source files, not from a zip.
+
+SOURCE
+Repository: https://github.com/sureshkumar2482000-code/jarvis-go
+Branch: cursor/jarvis-laptop-install-a363
+Use git clone or download the individual source files from that branch.
+Do not use JARVIS_10_FOR_GROK.zip.
+
+INSTALL STEPS
+1. Clone the branch into a new folder, for example:
+   git clone --branch cursor/jarvis-laptop-install-a363 https://github.com/sureshkumar2482000-code/jarvis-go.git C:\Users\sures\jarvis-go-src
+2. Run:
+   cd C:\Users\sures\jarvis-go-src
+   python install_jarvis.py
+3. If Python is not on PATH, use:
+   C:\Python314\python.exe install_jarvis.py
+4. Start the command center:
+   cd C:\Users\sures\JARVIS_10
+   .\.venv\Scripts\python.exe jarvis.py --api
+5. Open http://localhost:8765
+   If 127.0.0.1:8765 times out, check whether another program is already using that address.
+6. If the page asks for a token, copy it from:
+   C:\Users\sures\JARVIS_10\data\api_token.txt
+
+WHAT MUST STAY TRUE
+- Paper mode stays ON.
+- Live trading stays OFF.
+- If market price is OFFLINE, do not place a paper trade.
+- The new server listens on this laptop only, at 127.0.0.1.
+- Do not open port 8765 to the public internet.
+- Keep the phone app files: index.html, go_shim.js, manifest.json, icon.svg.
+
+DELETE ONLY AFTER THE NEW INSTALL STARTS
+- JARVIS_10_FOR_GROK.zip if a copy is still in Downloads
+- Old extracted folders named JARVIS_10_mobile or JARVIS_10_v2
+- __pycache__ folders
+Do not delete the JARVIS_10_backup_* folder until Suresh confirms the new install works.
+
+REPORT
+- Whether the source clone succeeded
+- Backup folder path
+- Install folder path
+- Whether Ollama is ONLINE or OFFLINE
+- Whether http://localhost:8765 opens
+- Files deleted
+- Any Defender alert, with the exact file path
+If Defender blocks a source file, stop and report the path. Do not bypass Defender.
