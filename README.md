@@ -6,13 +6,13 @@ This repository keeps the existing phone app (`index.html`, `go_shim.js`) and ad
 
 ## Laptop install
 
-On the Windows laptop, from this folder:
+Do not use a zip. Windows Defender removed the previous zip package. Install from this source folder:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1
+python install_jarvis.py
 ```
 
-That copies the laptop system to `%USERPROFILE%\JARVIS_10`, creates `.venv`, installs the free local packages, and runs the smoke test.
+That backs up an existing `%USERPROFILE%\JARVIS_10` folder, copies the laptop system, creates `.venv`, installs the free local packages, and runs the safety tests.
 
 Start the command center:
 

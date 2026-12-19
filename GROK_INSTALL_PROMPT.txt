@@ -1,59 +1,60 @@
 GROK INSTALL PROMPT — JARVIS 10.0
 User: Suresh
-Paste this whole file to Grok and ask it to follow it exactly.
+Follow this exactly.
+
+DO NOT
+- Do not download, restore, or allow JARVIS_10_FOR_GROK.zip.
+- Do not turn off Windows Defender.
+- Do not add a Defender exclusion.
+- Do not copy files out of a quarantined zip.
+- Do not enable live trading.
+- Do not delete C:\Users\sures\JARVIS_10 until the new install has started successfully. The installer backs that folder up first.
 
 TASK
-Install the merged JARVIS laptop system on this Windows laptop. Do not create a second separate project. Keep paper trading locked. Do not enable live BUY or SELL.
+Install the merged JARVIS laptop system from the GitHub source files, not from a zip.
 
-FILES IN THIS PACKAGE
-- INSTALL.ps1
-- laptop\   (merged JARVIS 10.0: base + mobile page + v2 command center)
-- README.md
-- index.html, go_shim.js, manifest.json, icon.svg  (existing phone app — keep these)
+SOURCE
+Repository: https://github.com/sureshkumar2482000-code/jarvis-go
+Branch: cursor/jarvis-laptop-install-a363
+Use git clone or download the individual source files from that branch.
+Do not use JARVIS_10_FOR_GROK.zip.
 
 INSTALL STEPS
-1. Open PowerShell in the folder that contains INSTALL.ps1.
+1. Clone the branch into a new folder, for example:
+   git clone --branch cursor/jarvis-laptop-install-a363 https://github.com/sureshkumar2482000-code/jarvis-go.git C:\Users\sures\jarvis-go-src
 2. Run:
-   powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1
-3. Wait until setup finishes. It copies the system to:
-   %USERPROFILE%\JARVIS_10
-   Example: C:\Users\sures\JARVIS_10
+   cd C:\Users\sures\jarvis-go-src
+   python install_jarvis.py
+3. If Python is not on PATH, use:
+   C:\Python314\python.exe install_jarvis.py
 4. Start the command center:
-   cd $env:USERPROFILE\JARVIS_10
+   cd C:\Users\sures\JARVIS_10
    .\.venv\Scripts\python.exe jarvis.py --api
-5. Open this address in the browser:
-   http://127.0.0.1:8765
+5. Open http://localhost:8765
+   If 127.0.0.1:8765 times out, check whether another program is already using that address.
 6. If the page asks for a token, copy it from:
-   %USERPROFILE%\JARVIS_10\data\api_token.txt
+   C:\Users\sures\JARVIS_10\data\api_token.txt
 
 WHAT MUST STAY TRUE
 - Paper mode stays ON.
 - Live trading stays OFF.
 - If market price is OFFLINE, do not place a paper trade.
+- The new server listens on this laptop only, at 127.0.0.1.
 - Do not open port 8765 to the public internet.
-- Do not delete the working phone app files.
-- Do not delete %USERPROFILE%\JARVIS_10 after install. That is the installed program.
+- Keep the phone app files: index.html, go_shim.js, manifest.json, icon.svg.
 
-DELETE ONLY THESE UNNECESSARY FILES AFTER A SUCCESSFUL INSTALL
-Delete these only if they exist, and only after JARVIS_10 starts:
-- Old extracted copies named JARVIS_10_mobile
-- Old extracted copies named JARVIS_10_v2
-- Leftover ZIP files: JARVIS_10.zip, JARVIS_10_mobile.zip, JARVIS_10_v2.zip
+DELETE ONLY AFTER THE NEW INSTALL STARTS
+- JARVIS_10_FOR_GROK.zip if a copy is still in Downloads
+- Old extracted folders named JARVIS_10_mobile or JARVIS_10_v2
 - __pycache__ folders
-- Temporary setup logs
+Do not delete the JARVIS_10_backup_* folder until Suresh confirms the new install works.
 
-DO NOT DELETE
-- %USERPROFILE%\JARVIS_10
-- %USERPROFILE%\JARVIS_10\.venv
-- %USERPROFILE%\JARVIS_10\data
-- The phone app files: index.html, go_shim.js, manifest.json, icon.svg
-- This prompt file until install is confirmed
-
-AFTER INSTALL, REPORT
+REPORT
+- Whether the source clone succeeded
+- Backup folder path
 - Install folder path
 - Whether Ollama is ONLINE or OFFLINE
-- Whether http://127.0.0.1:8765 opens
-- The list of files you deleted
-- Anything that failed
-
-STOP if Python or Ollama is missing. Report the missing item. Do not invent a successful install.
+- Whether http://localhost:8765 opens
+- Files deleted
+- Any Defender alert, with the exact file path
+If Defender blocks a source file, stop and report the path. Do not bypass Defender.
