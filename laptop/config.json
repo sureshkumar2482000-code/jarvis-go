@@ -1,0 +1,75 @@
+{
+  "project_name": "POOJA / JARVIS 10.0 Ultimate",
+  "version": "10.2.0",
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b",
+    "fallback_models": [
+      "qwen3:4b-instruct-2507-q4_K_M",
+      "qwen3:4b",
+      "gemma3:4b",
+      "qwen2.5:3b",
+      "qwen2.5-coder:3b"
+    ],
+    "timeout_sec": 120,
+    "temperature": 0.3
+  },
+  "language": {
+    "supported": [
+      "en",
+      "ta",
+      "hi",
+      "te",
+      "ml"
+    ],
+    "auto_detect": true,
+    "default": "en"
+  },
+  "trading": {
+    "paper_mode": true,
+    "allow_live_trading": false,
+    "starting_cash": 100000,
+    "currency": "USD",
+    "max_risk_per_trade_pct": 1,
+    "max_daily_loss_pct": 3,
+    "min_risk_reward": 2,
+    "min_consensus_score": 0.65,
+    "max_open_positions": 5,
+    "auto_trade_enabled": true
+  },
+  "safety": {
+    "emergency_stop_file": "STOP.flag",
+    "require_confirmation_for_high_stakes": true,
+    "allowed_apps": [
+      "notepad.exe",
+      "calc.exe",
+      "explorer.exe",
+      "cmd.exe",
+      "code"
+    ]
+  },
+  "resource_governor": {
+    "cpu_warn_pct": 85,
+    "ram_warn_pct": 85,
+    "ram_hard_pct": 93,
+    "disk_min_free_gb": 10
+  },
+  "voice": {
+    "wake_word": "pooja",
+    "stt_model": "base",
+    "tts_rate": 175,
+    "languages": [
+      "en",
+      "ta",
+      "hi",
+      "te",
+      "ml"
+    ]
+  },
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "require_token": true,
+    "allow_lan": false
+  }
+}

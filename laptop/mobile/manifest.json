@@ -1,0 +1,18 @@
+{
+  "name": "POOJA // JARVIS 10.0 Ultimate",
+  "short_name": "JARVIS 10",
+  "description": "Personal Holographic Command-Center AI OS (Multi-Language + Paper Trading Desk)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040b14",
+  "theme_color": "#040b14",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

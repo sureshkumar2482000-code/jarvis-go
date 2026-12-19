@@ -1,0 +1,6 @@
+laptop/.venv/
+laptop/data/
+laptop/logs/
+laptop/STOP.flag
+__pycache__/
+*.pyc
